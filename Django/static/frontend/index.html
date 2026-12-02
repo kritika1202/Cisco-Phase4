@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Directory</title>
+  <link rel="stylesheet" href="/static/frontend/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <div>
+        <p class="eyebrow">People operations</p>
+        <h1>Employee Directory</h1>
+      </div>
+    </div>
+    <a class="docs-link" href="/docs">API docs</a>
+  </header>
+
+  <main class="workspace">
+    <section class="panel directory-panel" aria-labelledby="directory-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Directory</p>
+          <h2 id="directory-title">Team members</h2>
+        </div>
+        <button id="refresh-button" class="icon-button" type="button" title="Refresh employees" aria-label="Refresh employees">↻</button>
+      </div>
+
+      <div class="summary">
+        <span id="employee-count">0 employees</span>
+        <span id="average-salary">Average salary $0</span>
+      </div>
+
+      <div id="status" class="status" role="status"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Designation</th>
+              <th class="number">Salary</th>
+            </tr>
+          </thead>
+          <tbody id="employee-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="panel form-panel" aria-labelledby="form-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">New hire</p>
+          <h2 id="form-title">Add employee</h2>
+        </div>
+      </div>
+
+      <form id="employee-form">
+        <label>
+          Employee ID
+          <input name="id" type="number" min="1" step="1" required placeholder="101">
+        </label>
+
+        <label>
+          Full name
+          <input name="name" type="text" required placeholder="Asha Rao">
+        </label>
+
+        <div class="field-row">
+          <label>
+            Age
+            <input name="age" type="number" min="18" max="100" required placeholder="28">
+          </label>
+          <label>
+            Salary
+            <input name="salary" type="number" min="0" step="1000" required placeholder="50000">
+          </label>
+        </div>
+
+        <label>
+          Designation
+          <input name="designation" type="text" required placeholder="Developer">
+        </label>
+
+        <button class="primary-button" type="submit">Add employee</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="/static/frontend/app.js"></script>
+</body>
+</html>

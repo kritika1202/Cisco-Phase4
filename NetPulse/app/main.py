@@ -3,13 +3,14 @@ import time
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from sqlalchemy import Engine
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.database import Base, engine
 from app.models import Device
-from app.schemas import DeviceRead, DeviceStatus, DeviceType
+from app.schemas import DeviceCreate, DeviceRead, DeviceStatus, DeviceType
 
 
 DEFAULT_PAGE_SIZE = 20
@@ -75,6 +76,33 @@ def create_app(database_engine: Engine = engine, initialize_database: bool = Tru
         if limit is not None or offset is not None:
             query = query.offset(offset or 0).limit(limit if limit is not None else DEFAULT_PAGE_SIZE)
         return query.all()
+
+    @application.post("/devices", response_model=DeviceRead, status_code=201)
+    def create_device(payload: DeviceCreate, db: Session = Depends(get_db)) -> Device:
+        ip_address = str(payload.ip_address)
+        if db.query(Device.id).filter(Device.ip_address == ip_address).first() is not None:
+            raise HTTPException(
+                status_code=409,
+                detail=f"A device with IP address {ip_address} already exists.",
+            )
+
+        device = Device(
+            name=payload.name,
+            device_type=payload.device_type,
+            ip_address=ip_address,
+            status=payload.status,
+        )
+        db.add(device)
+        try:
+            db.commit()
+        except IntegrityError as error:
+            db.rollback()
+            raise HTTPException(
+                status_code=409,
+                detail=f"A device with IP address {ip_address} already exists.",
+            ) from error
+        db.refresh(device)
+        return device
 
     return application
 

@@ -60,6 +60,8 @@ npm --prefix frontend run build
 
 ## API behavior
 
+`POST /devices` registers a device with a JSON body containing `name`, `device_type`, `ip_address`, and `status`. The server generates the UUID; clients must not send an ID. Names are trimmed and must contain 1–120 characters, IP addresses must be valid IPv4 or IPv6, device types are `router`, `switch`, or `server`, and statuses are `online` or `offline`. A successful registration returns HTTP 201 and the created device. Invalid fields return HTTP 422; an IP address already in use returns HTTP 409 with a descriptive message.
+
 `GET /devices` supports optional `status` (`online` or `offline`), `device_type` (`router`, `switch`, or `server`), and case-insensitive `search` parameters. Search matches device names. `limit` must be between 1 and 100; `offset` must be zero or greater. Invalid values return HTTP 422.
 
 Results are ordered by device ID before pagination. If neither `limit` nor `offset` is provided, all matching rows are returned. If `offset` is provided without `limit`, the API uses `DEFAULT_PAGE_SIZE = 20`. Responses include an `X-Request-ID` header; request method, path, status, duration, and request ID are logged by the API.

@@ -15,6 +15,84 @@ def test_filters_devices_by_status_type_and_name(client):
     ]
 
 
+def test_combined_filters_can_return_empty_list(client):
+    response = client.get(
+        "/devices",
+        params={"status": "offline", "device_type": "server", "search": "router"},
+    )
+
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+def test_create_device_generates_id_and_persists_record(client):
+    payload = {
+        "name": "Registered-Server",
+        "device_type": "server",
+        "ip_address": "203.0.113.42",
+        "status": "online",
+    }
+
+    response = client.post("/devices", json=payload)
+
+    assert response.status_code == 201
+    created = response.json()
+    assert created["name"] == payload["name"]
+    assert created["device_type"] == payload["device_type"]
+    assert created["ip_address"] == payload["ip_address"]
+    assert created["status"] == payload["status"]
+    assert created["id"]
+    assert len(created["id"]) == 36
+    assert client.get("/devices", params={"search": "Registered-Server"}).json() == [created]
+
+
+def test_create_device_trims_name(client):
+    response = client.post(
+        "/devices",
+        json={
+            "name": "  New-Router  ",
+            "device_type": "router",
+            "ip_address": "203.0.113.43",
+            "status": "offline",
+        },
+    )
+
+    assert response.status_code == 201
+    assert response.json()["name"] == "New-Router"
+
+
+def test_create_device_rejects_duplicate_ip(client):
+    response = client.post(
+        "/devices",
+        json={
+            "name": "Duplicate-IP",
+            "device_type": "router",
+            "ip_address": "192.168.60.11",
+            "status": "online",
+        },
+    )
+
+    assert response.status_code == 409
+    assert "192.168.60.11" in response.json()["detail"]
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"device_type": "router", "ip_address": "203.0.113.44", "status": "online"},
+        {"name": "   ", "device_type": "router", "ip_address": "203.0.113.44", "status": "online"},
+        {"name": "Bad-Type", "device_type": "firewall", "ip_address": "203.0.113.44", "status": "online"},
+        {"name": "Bad-IP", "device_type": "router", "ip_address": "not-an-ip", "status": "online"},
+        {"name": "Bad-Status", "device_type": "router", "ip_address": "203.0.113.44", "status": "unknown"},
+        {"id": "client-id", "name": "Client-ID", "device_type": "router", "ip_address": "203.0.113.44", "status": "online"},
+    ],
+)
+def test_create_device_rejects_invalid_payloads(client, payload):
+    response = client.post("/devices", json=payload)
+
+    assert response.status_code == 422
+
+
 def test_devices_are_sorted_by_id_before_pagination(client):
     all_devices = client.get("/devices").json()
     page = client.get("/devices", params={"limit": 4, "offset": 3}).json()

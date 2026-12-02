@@ -17,6 +17,37 @@ export type DeviceFilters = {
   device_type?: DeviceType
 }
 
+export type DeviceTypeStatusCount = {
+  device_type: DeviceType
+  status: DeviceStatus
+  count: number
+}
+
+export type DeviceAlertCount = {
+  device_id: string
+  device_name: string
+  alert_count: number
+}
+
+export type LatestAlert = {
+  id: string
+  device_id: string
+  device_name: string
+  message: string
+  created_at: string
+}
+
+export type DeviceAnalytics = {
+  total_devices: number
+  online_devices: number
+  offline_devices: number
+  device_counts_by_type_and_status: DeviceTypeStatusCount[]
+  total_alerts: number
+  alert_counts_per_device: DeviceAlertCount[]
+  devices_with_repeated_alerts: DeviceAlertCount[]
+  latest_alerts: LatestAlert[]
+}
+
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init)
   const body: unknown = await response.json().catch(() => null)
@@ -33,6 +64,7 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
     throw new Error(message)
   }
 
+  if (body === null) throw new Error('The API returned an invalid JSON response.')
   return body as T
 }
 
@@ -44,6 +76,10 @@ export const deviceApi = {
     if (filters.device_type) params.set('device_type', filters.device_type)
     const query = params.toString()
     return request<Device[]>(`/devices${query ? `?${query}` : ''}`, { signal })
+  },
+
+  analytics(signal?: AbortSignal): Promise<DeviceAnalytics> {
+    return request<DeviceAnalytics>('/analytics/devices', { signal })
   },
 
   create(payload: DeviceCreate): Promise<Device> {

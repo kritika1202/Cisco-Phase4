@@ -17,3 +17,15 @@ def client(tmp_path):
         seed_devices(database_engine)
         yield test_client
     database_engine.dispose()
+
+
+@pytest.fixture
+def empty_client(tmp_path):
+    database_engine = create_engine(
+        f"sqlite:///{tmp_path / 'empty-analytics-test.db'}",
+        connect_args={"check_same_thread": False},
+    )
+    application = create_app(database_engine=database_engine)
+    with TestClient(application) as test_client:
+        yield test_client
+    database_engine.dispose()

@@ -8,9 +8,10 @@ from sqlalchemy import Engine
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.analytics import get_device_analytics
 from app.database import Base, engine
-from app.models import Device
-from app.schemas import DeviceCreate, DeviceRead, DeviceStatus, DeviceType
+from app.models import Alert, Device
+from app.schemas import DeviceAnalytics, DeviceCreate, DeviceRead, DeviceStatus, DeviceType
 
 
 DEFAULT_PAGE_SIZE = 20
@@ -31,6 +32,8 @@ def create_app(database_engine: Engine = engine, initialize_database: bool = Tru
     async def lifespan(application: FastAPI):
         if initialize_database:
             Base.metadata.create_all(bind=database_engine)
+            for index in Alert.__table__.indexes:
+                index.create(bind=database_engine, checkfirst=True)
         application.state.session_factory = sessionmaker(
             autocommit=False, autoflush=False, bind=database_engine
         )
@@ -103,6 +106,10 @@ def create_app(database_engine: Engine = engine, initialize_database: bool = Tru
             ) from error
         db.refresh(device)
         return device
+
+    @application.get("/analytics/devices", response_model=DeviceAnalytics)
+    def device_analytics(db: Session = Depends(get_db)) -> dict:
+        return get_device_analytics(db)
 
     return application
 

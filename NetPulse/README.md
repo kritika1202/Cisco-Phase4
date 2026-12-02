@@ -65,3 +65,5 @@ npm --prefix frontend run build
 `GET /devices` supports optional `status` (`online` or `offline`), `device_type` (`router`, `switch`, or `server`), and case-insensitive `search` parameters. Search matches device names. `limit` must be between 1 and 100; `offset` must be zero or greater. Invalid values return HTTP 422.
 
 Results are ordered by device ID before pagination. If neither `limit` nor `offset` is provided, all matching rows are returned. If `offset` is provided without `limit`, the API uses `DEFAULT_PAGE_SIZE = 20`. Responses include an `X-Request-ID` header; request method, path, status, duration, and request ID are logged by the API.
+
+`GET /analytics/devices` returns device totals, counts grouped by type and status, total alerts, alert counts for every device (including devices with no alerts), devices with more than one alert, and the latest alert for each device ordered newest first. An empty database returns zero totals and empty result lists. The `alerts` table contains `id`, `device_id`, `message`, and `created_at`; it references `devices.id`. The endpoint is read-only.

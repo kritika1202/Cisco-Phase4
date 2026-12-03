@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+httpx
+pydantic[email]
+pymongo>=4.13

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c35">
+    <title>Employee Directory</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Employee Directory home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>Fieldwork <span class="wordmark-light">/ People</span></span>
+      </a>
+      <div id="session-controls" class="session-controls" hidden>
+        <span class="session-label">Signed in</span>
+        <button id="logout-button" class="button button-quiet" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="login-view" class="login-layout" aria-labelledby="login-title">
+        <div class="login-copy">
+          <p class="eyebrow">EMPLOYEE DIRECTORY</p>
+          <h1 id="login-title">Good work starts with knowing your people.</h1>
+          <p class="login-description">Sign in with an account registered for this workspace to view and manage the directory.</p>
+        </div>
+        <form id="login-form" class="login-form">
+          <h2>Sign in</h2>
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button id="login-button" class="button button-primary button-wide" type="submit">Continue <span aria-hidden="true">→</span></button>
+          <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="directory-view" class="directory" aria-labelledby="directory-title" hidden>
+        <div class="directory-heading">
+          <div>
+            <p class="eyebrow">PEOPLE / DIRECTORY</p>
+            <h1 id="directory-title">Employee directory</h1>
+            <p class="directory-subtitle">A clear view of who's doing what.</p>
+          </div>
+          <button id="add-button" class="button button-primary" type="button"><span aria-hidden="true">+</span> Add employee</button>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box" for="employee-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="employee-search" type="search" placeholder="Search people or departments" autocomplete="off">
+          </label>
+          <p id="employee-count" class="employee-count" aria-live="polite"></p>
+        </div>
+
+        <p id="directory-message" class="notice" role="status" aria-live="polite" hidden></p>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">◎</span>
+          <h2>No employees yet</h2>
+          <p>Add the first person to start building your directory.</p>
+        </div>
+        <div id="no-results" class="empty-state compact" hidden>
+          <h2>No matches</h2>
+          <p>Try a different name or department.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table id="employee-table">
+            <thead>
+              <tr><th scope="col">Name</th><th scope="col">Department</th><th scope="col" class="actions-heading">Actions</th></tr>
+            </thead>
+            <tbody id="employee-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="employee-dialog" aria-labelledby="dialog-title">
+      <form id="employee-form" class="employee-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">DIRECTORY RECORD</p>
+            <h2 id="dialog-title">Add employee</h2>
+          </div>
+          <button id="close-dialog" class="icon-button" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <input id="employee-id" type="hidden">
+        <label for="employee-name">Full name</label>
+        <input id="employee-name" name="name" maxlength="100" required>
+        <label for="employee-department">Department</label>
+        <input id="employee-department" name="department" maxlength="100" required>
+        <p id="employee-form-message" class="form-message" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="cancel-dialog" class="button button-secondary" type="button">Cancel</button>
+          <button id="save-employee" class="button button-primary" type="submit">Save employee</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

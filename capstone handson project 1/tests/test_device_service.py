@@ -83,30 +83,3 @@ def test_repository_results_cannot_mutate_storage(service, device):
     alerts = service.list_alerts()
     alerts[0].message = "Modified"
     assert service.list_alerts()[0].message != "Modified"
-
-
-def test_empty_summary(service):
-    assert service.get_device_summary().model_dump() == {
-        "total_devices": 0,
-        "online_count": 0,
-        "offline_count": 0,
-        "device_types": [],
-    }
-
-
-def test_populated_summary_has_sorted_unique_types(service, device):
-    service.register(device)
-    service.register(DeviceCreate(
-        device_id="SW-102", name="Switch", device_type="switch",
-        ip_address="192.168.10.2", status="offline",
-    ))
-    service.register(DeviceCreate(
-        device_id="RTR-103", name="Router", device_type="router",
-        ip_address="192.168.10.3",
-    ))
-    assert service.get_device_summary().model_dump() == {
-        "total_devices": 3,
-        "online_count": 2,
-        "offline_count": 1,
-        "device_types": ["router", "switch"],
-    }

@@ -1,0 +1,18 @@
+HTTP/1.1 201 Created
+date: Fri, 18 Dec 2026 07:08:16 GMT
+server: uvicorn
+content-length: 113
+content-type: application/json
+x-request-id: lab-create-401
+
+{"device_id":"RTR-401","name":"Lab Router","device_type":"router","ip_address":"192.168.10.41","status":"online"}
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 07:08:16 GMT
+server: uvicorn
+content-length: 114
+content-type: application/json
+x-request-id: lab-status-401
+
+{"device_id":"RTR-401","name":"Lab Router","device_type":"router","ip_address":"192.168.10.41","status":"offline"}
+{"device_id":"RTR-401","name":"Lab Router","device_type":"router","ip_address":"192.168.10.41","status":"offline"}
+[{"device_id":"RTR-401","message":"Device RTR-401 went offline.","timestamp":"2026-12-18T07:08:16.761054Z"}]

@@ -1,0 +1,6 @@
+Inserted: 15; skipped: 0
+Backup: netpulse.db.backup-8feae84040944fae8384135c998f4ce5; seed rows: 4
+Backup: netpulse.db.backup-db62cbee8dcd421dba3b1f3bd8078883; seed rows: 0
+Backup: netpulse.db.backup-37bd03fe2d314fe68858de88380630dd; cleanup rows: 4
+Remaining alerts after cleanup: 0
+Devices preserved: 16

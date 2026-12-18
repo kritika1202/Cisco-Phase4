@@ -1,0 +1,13 @@
+
+> netpulse-frontend@1.0.0 build
+> tsc -b && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.54 kB │ gzip:  0.32 kB
+dist/assets/index-9Om2wt8s.css    3.68 kB │ gzip:  1.32 kB
+dist/assets/index-BEqNy36R.js   234.12 kB │ gzip: 72.27 kB
+✓ built in 276ms

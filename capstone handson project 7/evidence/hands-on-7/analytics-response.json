@@ -1,0 +1,128 @@
+{
+    "total_devices": 15,
+    "online_devices": 11,
+    "offline_devices": 4,
+    "by_type": [
+        {
+            "device_type": "router",
+            "online": 3,
+            "offline": 2
+        },
+        {
+            "device_type": "switch",
+            "online": 4,
+            "offline": 1
+        },
+        {
+            "device_type": "server",
+            "online": 4,
+            "offline": 1
+        }
+    ],
+    "total_alerts": 4,
+    "alert_counts": [
+        {
+            "device_id": "demo-router-01",
+            "device_name": "Cisco-Core-Router-01",
+            "alert_count": 2
+        },
+        {
+            "device_id": "demo-router-02",
+            "device_name": "Branch-Router-02",
+            "alert_count": 2
+        },
+        {
+            "device_id": "demo-router-03",
+            "device_name": "Office-Router-03",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-router-04",
+            "device_name": "Edge-Router-04",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-router-05",
+            "device_name": "Lab-Router-05",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-server-01",
+            "device_name": "App-Server-01",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-server-02",
+            "device_name": "Database-Server-02",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-server-03",
+            "device_name": "Backup-Server-03",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-server-04",
+            "device_name": "File-Server-04",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-server-05",
+            "device_name": "Monitoring-Server-05",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-switch-01",
+            "device_name": "Cisco-Edge-Switch-01",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-switch-02",
+            "device_name": "Floor-Switch-02",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-switch-03",
+            "device_name": "Branch-Switch-03",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-switch-04",
+            "device_name": "Lab-Switch-04",
+            "alert_count": 0
+        },
+        {
+            "device_id": "demo-switch-05",
+            "device_name": "Access-Switch-05",
+            "alert_count": 0
+        }
+    ],
+    "repeated_alert_devices": [
+        {
+            "device_id": "demo-router-01",
+            "device_name": "Cisco-Core-Router-01",
+            "alert_count": 2
+        },
+        {
+            "device_id": "demo-router-02",
+            "device_name": "Branch-Router-02",
+            "alert_count": 2
+        }
+    ],
+    "latest_alerts": [
+        {
+            "id": 4,
+            "device_id": "demo-router-02",
+            "device_name": "Branch-Router-02",
+            "message": "[NetPulse H7 demo 4] simulated alert",
+            "timestamp": "2026-12-18T07:27:00.577817"
+        },
+        {
+            "id": 2,
+            "device_id": "demo-router-01",
+            "device_name": "Cisco-Core-Router-01",
+            "message": "[NetPulse H7 demo 2] simulated alert",
+            "timestamp": "2026-12-18T07:27:00.577806"
+        }
+    ]
+}

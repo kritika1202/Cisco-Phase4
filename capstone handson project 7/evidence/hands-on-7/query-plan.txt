@@ -1,0 +1,3 @@
+Repeated alerts: [('demo-router-01', 'Cisco-Core-Router-01', 2), ('demo-router-02', 'Branch-Router-02', 2)]
+Query plan: [(7, 0, 216, 'SCAN alerts'), (9, 0, 44, 'SEARCH devices USING COVERING INDEX sqlite_autoindex_devices_1 (device_id=?)'), (13, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')]
+Demo IDs: [(1, 'demo-router-01', '[NetPulse H7 demo 1] simulated alert'), (2, 'demo-router-01', '[NetPulse H7 demo 2] simulated alert'), (3, 'demo-router-02', '[NetPulse H7 demo 3] simulated alert'), (4, 'demo-router-02', '[NetPulse H7 demo 4] simulated alert')]

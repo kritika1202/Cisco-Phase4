@@ -1,0 +1,8 @@
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+../../handson456-venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/krchoube/.copilot/session-state/c0df1cd5-8693-40a6-b87c-88c254efe0a8/handson456-venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+23 passed, 1 warning in 3.28s

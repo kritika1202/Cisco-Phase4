@@ -1,0 +1,4 @@
+Create: added DEMO-1
+Read: DEMO-1, online
+Update: DEMO-1, offline
+Delete: removed DEMO-1

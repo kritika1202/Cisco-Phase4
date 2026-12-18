@@ -1,0 +1,79 @@
+# NetPulse - Capstone Hands-on Project 3
+
+A modular FastAPI device-monitoring exercise with SQLite persistence. The
+simulated probe does not contact real devices.
+
+## Setup and run
+
+Requires Python 3.11 or newer. From this folder:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000/docs for Swagger UI. FastAPI generates
+`/openapi.json` from the routes and Pydantic models.
+
+The application creates `netpulse.db` in the current working directory on
+startup. Devices and alerts persist across restarts. The database is ignored by
+Git; tests and the CRUD demonstration use separate temporary databases.
+
+## API walkthrough
+
+1. POST `/devices` with:
+
+   ```json
+   {
+     "device_id": "RTR-101",
+     "name": "Branch Router",
+     "device_type": "router",
+     "ip_address": "192.168.10.1",
+     "status": "online"
+   }
+   ```
+
+2. PATCH `/devices/RTR-101/status` with `{"status": "offline"}` twice.
+3. GET `/alerts` returns exactly one alert. A later online-to-offline
+   transition creates a new alert.
+
+GET `/devices` lists devices; GET `/devices/{device_id}` retrieves one; GET
+`/health` returns `{"status": "ok"}`. Duplicate IDs return 409, unknown IDs
+return 404, and invalid input returns 422.
+
+GET `/devices/summary` reports totals, status counts, and sorted unique device
+types. GET `/devices/{device_id}/probe` waits briefly and
+returns a simulated result without contacting a device or changing its status.
+Compare sequential and concurrent simulated probes with:
+
+```bash
+python -m examples.async_probe_demo
+```
+
+For a separate temporary-database demonstration of create, read, update and
+delete, run `python -m examples.sqlite_crud_demo`. There is no public DELETE
+endpoint.
+
+## Architecture
+
+The routes handle HTTP requests, while application-level handlers map domain
+errors to HTTP responses. The service applies device and transition rules.
+The SQLAlchemy repository implements the same repository protocol, and the
+event hook records offline alerts. A request-scoped session commits after a
+successful request and rolls back on failure, so an offline status update and
+its alert are saved together. SQLite writers are serialized when a write
+request begins to avoid duplicate alerts for concurrent status updates.
+
+Uvicorn is the ASGI server and FastAPI is the ASGI application. ASGI supports
+async endpoints such as the simulated probe, unlike the older synchronous WSGI
+interface. The probe's database lookup runs in a synchronous dependency on the
+thread pool before the asynchronous wait, rather than blocking the event loop.
+
+## Submission evidence
+
+Swagger captures, pytest output, and CRUD demo output are in
+`evidence/hands-on-3/`. To find the latest commit for this folder, run
+`git log -1 --format=%H -- .` from this folder.

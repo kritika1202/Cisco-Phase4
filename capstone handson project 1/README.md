@@ -1,4 +1,4 @@
-# NetPulse - Capstone Hands-on Project 1
+# NetPulse - Capstone Hands-on Projects 1 and 2
 
 A modular FastAPI device-monitoring exercise. It does not ping devices or use a
 database. Devices and alerts are stored in memory and disappear on restart;
@@ -6,7 +6,7 @@ run a single server worker so all requests use the same in-memory state.
 
 ## Setup and run
 
-Requires Python 3.9 or newer. From this folder:
+The Hands-on 2 lab specifies Python 3.11 or newer. From this folder:
 
 ```bash
 python3 -m venv .venv
@@ -41,15 +41,27 @@ GET `/devices` lists devices; GET `/devices/{device_id}` retrieves one; GET
 `/health` returns `{"status": "ok"}`. Duplicate IDs return 409, unknown IDs
 return 404, and invalid input returns 422.
 
+Hands-on 2 adds GET `/devices/summary`, which reports totals, status counts, and
+sorted unique device types. GET `/devices/{device_id}/probe` waits briefly and
+returns a simulated result without contacting a device or changing its status.
+Compare sequential and concurrent simulated probes with:
+
+```bash
+python -m examples.async_probe_demo
+```
+
 ## Architecture
 
-The routes translate HTTP requests and errors. The service applies device and
-transition rules. The repository owns the in-memory data, and the event hook
-records offline alerts. These components run together as one modular monolith.
-The service depends on the repository protocol, so a future database-backed
-repository can implement the same contract without changing the business rules.
+The routes handle HTTP requests, while application-level handlers map domain
+errors to HTTP responses. The service applies device and transition rules.
+The repository owns the in-memory data, and the event hook records offline
+alerts. These components run together as one modular monolith. The service
+depends on the repository protocol, so a future database-backed repository can
+implement the same contract without changing the business rules.
 
 ## Submission evidence
 
-The `evidence/` folder contains Swagger captures of the endpoints, registration,
-offline update, and the single alert after two offline updates, plus pytest output.
+The `evidence/` folder contains Hands-on 1 Swagger captures and pytest output.
+Hands-on 2 evidence is in `evidence/hands-on-2/`.
+The Hands-on 1 baseline is Git commit `415382a`. To find the latest commit for
+this folder, run `git log -1 --format=%H -- .` from this folder.

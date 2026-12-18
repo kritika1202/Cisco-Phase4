@@ -3,8 +3,8 @@ from __future__ import annotations
 from threading import RLock
 
 from app.events import create_offline_alert
-from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceStatus
-from app.repositories.device_repository import DeviceRepository
+from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceStatus, DeviceSummary
+from app.repositories.contracts import DeviceRepository
 
 
 class DeviceAlreadyExistsError(Exception):
@@ -29,6 +29,16 @@ class DeviceService:
     def list(self) -> list[DeviceResponse]:
         with self._lock:
             return self.repository.list_devices()
+
+    def get_device_summary(self) -> DeviceSummary:
+        with self._lock:
+            devices = self.repository.list_devices()
+            return DeviceSummary(
+                total_devices=len(devices),
+                online_count=sum(device.status == "online" for device in devices),
+                offline_count=sum(device.status == "offline" for device in devices),
+                device_types=sorted({device.device_type for device in devices}),
+            )
 
     def get(self, device_id: str) -> DeviceResponse:
         with self._lock:
